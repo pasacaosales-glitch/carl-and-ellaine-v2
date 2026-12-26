@@ -3,17 +3,23 @@
 import { Section } from "@/components/section"
 import { useSiteConfig } from "@/hooks/use-site-config"
 import { Car, Navigation, MapPin } from "lucide-react"
-import { Cormorant_Garamond, Cinzel } from "next/font/google"
+import localFont from "next/font/local"
 import Image from "next/image"
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400"],
+const cormorant = localFont({
+  src: "../../Font/google/CormorantGaramond.woff2",
+  weight: "400",
+  style: "normal",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 })
 
-const cinzel = Cinzel({
-  subsets: ["latin"],
+const cinzel = localFont({
+  src: "../../Font/google/Cinzel.woff2",
   weight: "400",
+  style: "normal",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 })
 
 // Guest information color palette

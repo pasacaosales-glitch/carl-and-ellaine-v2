@@ -1,16 +1,18 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Cinzel } from "next/font/google"
 import localFont from "next/font/local"
 import Image from "next/image"
 import { motion, useReducedMotion, type Variants } from "motion/react"
 import { useSiteConfig } from "@/hooks/use-site-config"
 import { CrossfadeImages } from "@/components/crossfade-images"
 
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const cinzel = localFont({
+  src: "../../Font/google/Cinzel.woff2",
+  weight: "400 600",
+  style: "normal",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 })
 
 const theSeasons = localFont({

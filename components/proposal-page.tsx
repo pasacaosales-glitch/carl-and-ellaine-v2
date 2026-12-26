@@ -17,7 +17,6 @@ import Link from "next/link"
 import { motion, AnimatePresence, useReducedMotion, type Variants } from "motion/react"
 import { Heart, Check, X, Sparkles } from "lucide-react"
 import localFont from "next/font/local"
-import { Cinzel, Playfair_Display } from "next/font/google"
 import { ProposalMixedText, proposalMixedTextInter } from "@/lib/proposal-mixed-text"
 import { useSiteConfig } from "@/hooks/use-site-config"
 import { Hero as InvitationHero } from "@/components/loader/Hero"
@@ -61,15 +60,21 @@ const PETALS = Array.from({ length: 18 }, (_, i) => ({
   petal: i % 2 === 0,
 }))
 
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const cinzel = localFont({
+  src: "../Font/google/Cinzel.woff2",
+  weight: "400 600",
+  style: "normal",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 })
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
+const playfair = localFont({
+  src: [
+    { path: "../Font/google/PlayfairDisplay.woff2", weight: "500 700", style: "normal" },
+    { path: "../Font/google/PlayfairDisplay-Italic.woff2", weight: "500 700", style: "italic" },
+  ],
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 })
 
 const inter = proposalMixedTextInter

@@ -4,12 +4,15 @@ import React from "react"
 import { useEffect, useMemo, useState, useRef } from "react"
 import { Section } from "@/components/section"
 import { Loader2, Users } from "lucide-react"
-import { Cormorant_Garamond } from "next/font/google"
+import localFont from "next/font/local"
 import { useSiteConfig } from "@/hooks/use-site-config"
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400"],
+const cormorant = localFont({
+  src: "../../Font/google/CormorantGaramond.woff2",
+  weight: "400",
+  style: "normal",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 })
 
 interface PrincipalSponsor {

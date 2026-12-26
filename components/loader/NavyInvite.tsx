@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { Cinzel } from 'next/font/google';
 import localFont from 'next/font/local';
 import { NavyMarquee } from '@/components/loader/navy-marquee';
 import { InfinityLoader } from '@/components/loader/InfinityLoader';
@@ -10,9 +9,12 @@ import './navy-invite.css';
 
 // Same type system as the hero (components/sections/hero.tsx):
 // Cinzel small caps · The Seasons display · Above the Beyond script · Sorts Mill Goudy italic (global @font-face)
-const cinzel = Cinzel({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
+const cinzel = localFont({
+  src: '../../Font/google/Cinzel.woff2',
+  weight: '400 600',
+  style: 'normal',
+  display: 'swap',
+  adjustFontFallback: 'Times New Roman',
   variable: '--nv-font-cinzel',
 });
 

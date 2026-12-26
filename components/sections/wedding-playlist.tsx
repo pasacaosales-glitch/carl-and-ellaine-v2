@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react"
 import { useSiteConfig } from "@/hooks/use-site-config"
 import { useAudio } from "@/contexts/audio-context"
-import { Cinzel } from "next/font/google"
 import localFont from "next/font/local"
 import { Music2, Disc3 } from "lucide-react"
 import { motion, useReducedMotion, type Variants } from "motion/react"
@@ -83,9 +82,12 @@ function loadSpotifyIframeApi(onReady: (api: SpotifyIframeApi) => void) {
   }
 }
 
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
+const cinzel = localFont({
+  src: "../../Font/google/Cinzel.woff2",
+  weight: "400 700",
+  style: "normal",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 })
 
 const theSeasons = localFont({

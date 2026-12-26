@@ -2,11 +2,14 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import Image from "next/image"
-import { Cinzel } from "next/font/google"
+import localFont from "next/font/local"
 
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
+const cinzel = localFont({
+  src: "../Font/google/Cinzel.woff2",
+  weight: "400 700",
+  style: "normal",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 })
 
 // Motif colors (app/globals.css): white paper, dusty-blue accents, sky borders

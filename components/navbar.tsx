@@ -5,12 +5,15 @@ import Link from "next/link"
 import { useSiteConfig } from "@/hooks/use-site-config"
 import Image from "next/image"
 import StaggeredMenu from "./StaggeredMenu"
-import { Cinzel } from "next/font/google"
+import localFont from "next/font/local"
 import { siteConfig } from "@/content/site"
 
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["500", "600"],
+const cinzel = localFont({
+  src: "../Font/google/Cinzel.woff2",
+  weight: "500 600",
+  style: "normal",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 })
 
 // Palette lives in globals.css → @theme inline → --color-motif-*

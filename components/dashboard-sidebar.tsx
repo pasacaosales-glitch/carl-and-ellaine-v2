@@ -13,13 +13,26 @@ import {
   Globe,
   X,
 } from "lucide-react"
-import { Cinzel, Playfair_Display } from "next/font/google"
+import localFont from "next/font/local"
 import { cn } from "@/lib/utils"
 import { useSiteConfig } from "@/hooks/use-site-config"
 import { normalizeWeddingDateString } from "@/lib/wedding-date"
 
-const cinzel = Cinzel({ subsets: ["latin"], weight: ["500", "600"] })
-const playfair = Playfair_Display({ subsets: ["latin"], weight: ["500", "600"], style: ["normal", "italic"] })
+const cinzel = localFont({
+  src: "../Font/google/Cinzel.woff2",
+  weight: "500 600",
+  style: "normal",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+})
+const playfair = localFont({
+  src: [
+    { path: "../Font/google/PlayfairDisplay.woff2", weight: "500 600", style: "normal" },
+    { path: "../Font/google/PlayfairDisplay-Italic.woff2", weight: "500 600", style: "italic" },
+  ],
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+})
 
 const DAY_MS = 24 * 60 * 60 * 1000
 

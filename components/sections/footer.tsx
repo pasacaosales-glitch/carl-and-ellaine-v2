@@ -21,12 +21,14 @@ import {
 import { useSiteConfig } from "@/hooks/use-site-config"
 import { PlainBubbles } from "@/components/loader/PlainBubbles"
 import { sectionType } from "@/lib/section-typography"
-import { Cinzel } from "next/font/google"
 import { CornerFlorals } from "@/components/corner-florals"
 
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
+const cinzel = localFont({
+  src: "../../Font/google/Cinzel.woff2",
+  weight: "400 700",
+  style: "normal",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 })
 
 const theSeasons = localFont({

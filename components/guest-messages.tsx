@@ -1,12 +1,25 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { Cinzel, Playfair_Display } from "next/font/google"
+import localFont from "next/font/local"
 import { ArrowDownUp, Check, Clock, Copy, Heart, MessageSquare, Quote, RefreshCw, Search } from "lucide-react"
 import { type Message } from "@/app/api/messages/route"
 
-const cinzel = Cinzel({ subsets: ["latin"], weight: ["500", "600"] })
-const playfair = Playfair_Display({ subsets: ["latin"], weight: ["500", "600"], style: ["normal", "italic"] })
+const cinzel = localFont({
+  src: "../Font/google/Cinzel.woff2",
+  weight: "500 600",
+  style: "normal",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+})
+const playfair = localFont({
+  src: [
+    { path: "../Font/google/PlayfairDisplay.woff2", weight: "500 600", style: "normal" },
+    { path: "../Font/google/PlayfairDisplay-Italic.woff2", weight: "500 600", style: "italic" },
+  ],
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+})
 
 /** Messages longer than this are clamped with a "Read more" toggle. */
 const LONG_MESSAGE = 220

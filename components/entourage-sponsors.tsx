@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react"
-import { Cinzel, Playfair_Display } from "next/font/google"
+import localFont from "next/font/local"
 import { useBodyScrollLock } from "@/hooks/use-body-scroll-lock"
 import { Button } from "@/components/ui/button"
 import { proposalRoleDefinitions } from "@/content/proposal-roles"
@@ -23,8 +23,20 @@ import {
   X,
 } from "lucide-react"
 
-const cinzel = Cinzel({ subsets: ["latin"], weight: ["500", "600"] })
-const playfair = Playfair_Display({ subsets: ["latin"], weight: ["500", "600"] })
+const cinzel = localFont({
+  src: "../Font/google/Cinzel.woff2",
+  weight: "500 600",
+  style: "normal",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+})
+const playfair = localFont({
+  src: "../Font/google/PlayfairDisplay.woff2",
+  weight: "500 600",
+  style: "normal",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+})
 
 interface Entourage {
   Name: string

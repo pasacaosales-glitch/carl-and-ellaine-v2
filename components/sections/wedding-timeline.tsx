@@ -13,14 +13,16 @@ import {
   useTransform,
   type Variants,
 } from "motion/react"
-import { Cinzel } from "next/font/google"
 import localFont from "next/font/local"
 import Image from "next/image"
 import { TintedDeco } from "@/components/tinted-deco"
 
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
+const cinzel = localFont({
+  src: "../../Font/google/Cinzel.woff2",
+  weight: "400 700",
+  style: "normal",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 })
 
 const theSeasons = localFont({

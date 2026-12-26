@@ -2,7 +2,6 @@
 
 import React from "react"
 import localFont from "next/font/local"
-import { Cinzel } from "next/font/google"
 import { motion, useReducedMotion } from "motion/react"
 import { sectionType, storyChapterTitleSize } from "@/lib/section-typography"
 import Image from "next/image"
@@ -15,9 +14,12 @@ const theSeasons = localFont({
   variable: "--font-the-seasons",
 })
 
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["400", "600"],
+const cinzel = localFont({
+  src: "../Font/google/Cinzel.woff2",
+  weight: "400 600",
+  style: "normal",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 })
 
 // The Seasons has no clean glyphs for digits / symbols — render only those

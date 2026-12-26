@@ -1,8 +1,8 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Great_Vibes, Inter, Imperial_Script, Cinzel } from "next/font/google"
 import localFont from "next/font/local"
 import { Analytics } from "@vercel/analytics/next"
+import "./google-fonts.css"
 import "./globals.css"
 import { siteConfig, canonicalSiteUrl } from "@/content/site"
 import { ClientLayout } from "@/components/client-layout"
@@ -61,10 +61,35 @@ const jsonLd = {
   eventHashtag: `#${siteConfig.couple.groomNickname}And${siteConfig.couple.brideNickname}SayIDo`,
 }
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
-const greatVibes = Great_Vibes({ subsets: ["latin"], weight: "400", variable: "--font-serif" })
-const imperialScript = Imperial_Script({ subsets: ["latin"], weight: "400", variable: "--font-imperial-script" })
-const cinzel = Cinzel({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-cinzel" })
+const inter = localFont({
+  src: "../Font/google/Inter.woff2",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
+  variable: "--font-inter",
+})
+const greatVibes = localFont({
+  src: "../Font/google/GreatVibes.woff2",
+  weight: "400",
+  style: "normal",
+  display: "swap",
+  variable: "--font-serif",
+})
+const imperialScript = localFont({
+  src: "../Font/google/ImperialScript.woff2",
+  weight: "400",
+  style: "normal",
+  display: "swap",
+  variable: "--font-imperial-script",
+})
+const cinzel = localFont({
+  src: "../Font/google/Cinzel.woff2",
+  weight: "400 700",
+  style: "normal",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+  variable: "--font-cinzel",
+})
 const brittany = localFont({
   src: "../Font/brittany-signature-script/BrittanySignatureScript.ttf",
   variable: "--font-brittany",

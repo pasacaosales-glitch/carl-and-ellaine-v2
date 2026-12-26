@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react"
 import { motion, useReducedMotion } from "motion/react"
-import { Cinzel } from "next/font/google"
 import localFont from "next/font/local"
 import { useSiteConfig } from "@/hooks/use-site-config"
 import { parseWeddingDate } from "@/lib/wedding-date"
@@ -13,9 +12,12 @@ import { siteConfig as defaultSiteConfig } from "@/content/site"
 import "@/components/loader/loading-screen.css"
 import { TintedDeco } from "@/components/tinted-deco"
 
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const cinzel = localFont({
+  src: "../../Font/google/Cinzel.woff2",
+  weight: "400 600",
+  style: "normal",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 })
 
 const theSeasons = localFont({

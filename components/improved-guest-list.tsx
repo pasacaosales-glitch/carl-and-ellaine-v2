@@ -4,10 +4,22 @@ import React, { useState, useEffect } from 'react';
 import { useBodyScrollLock } from '@/hooks/use-body-scroll-lock';
 import { Plus, Search, Trash2, Edit2, Star, CheckCircle, XCircle, Clock, Users as UsersIcon, Download, RefreshCw, X, UserRound, CalendarCheck, Minus, Info, UserPlus, Check, MessageSquareText, AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Cinzel, Playfair_Display } from 'next/font/google';
+import localFont from 'next/font/local';
 
-const cinzel = Cinzel({ subsets: ['latin'], weight: ['500', '600'] });
-const playfair = Playfair_Display({ subsets: ['latin'], weight: ['500', '600'] });
+const cinzel = localFont({
+  src: '../Font/google/Cinzel.woff2',
+  weight: '500 600',
+  style: 'normal',
+  display: 'swap',
+  adjustFontFallback: 'Times New Roman',
+});
+const playfair = localFont({
+  src: '../Font/google/PlayfairDisplay.woff2',
+  weight: '500 600',
+  style: 'normal',
+  display: 'swap',
+  adjustFontFallback: 'Times New Roman',
+});
 
 const MIN_PAX = 1;
 const MAX_PAX = 20;

@@ -4,11 +4,14 @@ import { Section } from "@/components/section"
 import { useSiteConfig } from "@/hooks/use-site-config"
 import Stack from "@/components/stack"
 import { motion } from "motion/react"
-import { Cormorant_Garamond } from "next/font/google"
+import localFont from "next/font/local"
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const cormorant = localFont({
+  src: "../../Font/google/CormorantGaramond.woff2",
+  weight: "400 600",
+  style: "normal",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 })
 
 export function Narrative() {

@@ -1,9 +1,11 @@
 import type { CSSProperties } from "react"
-import { Inter } from "next/font/google"
+import localFont from "next/font/local"
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const inter = localFont({
+  src: "../Font/google/Inter.woff2",
+  weight: "400 600",
+  style: "normal",
+  display: "swap",
 })
 
 const EMOJI_FONT_FAMILY =

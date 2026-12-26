@@ -4,21 +4,25 @@ import { useEffect, useState, type ReactNode } from "react"
 import Link from "next/link"
 import { Download, ExternalLink } from "lucide-react"
 import { QRCodeCanvas } from "qrcode.react"
-import { Cinzel, Playfair_Display } from "next/font/google"
 import localFont from "next/font/local"
 import { useSiteConfig } from "@/hooks/use-site-config"
 import { useQrColors } from "@/hooks/use-css-color"
 import { getTableFinderUrl, TABLE_FINDER_PATH } from "@/lib/table-finder"
 
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
+const cinzel = localFont({
+  src: "../Font/google/Cinzel.woff2",
+  weight: "400 700",
+  style: "normal",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 })
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["italic"],
+const playfair = localFont({
+  src: "../Font/google/PlayfairDisplay-Italic.woff2",
+  weight: "400 500",
+  style: "italic",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 })
 
 const theSeasons = localFont({

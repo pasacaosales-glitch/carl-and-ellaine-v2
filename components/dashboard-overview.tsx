@@ -1,7 +1,7 @@
 "use client"
 
 import { type ReactNode } from "react"
-import { Cinzel, Playfair_Display } from "next/font/google"
+import localFont from "next/font/local"
 import {
   ArrowRight,
   BookOpen,
@@ -18,8 +18,20 @@ import {
 } from "lucide-react"
 import { TableFinderQrCard } from "@/components/table-finder-qr-card"
 
-const cinzel = Cinzel({ subsets: ["latin"], weight: ["500", "600"] })
-const playfair = Playfair_Display({ subsets: ["latin"], weight: ["500", "600"] })
+const cinzel = localFont({
+  src: "../Font/google/Cinzel.woff2",
+  weight: "500 600",
+  style: "normal",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+})
+const playfair = localFont({
+  src: "../Font/google/PlayfairDisplay.woff2",
+  weight: "500 600",
+  style: "normal",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+})
 
 export type DashboardTab = "dashboard" | "guests" | "requests" | "messages" | "entourage" | "proposals"
 

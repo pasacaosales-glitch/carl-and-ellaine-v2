@@ -18,10 +18,23 @@ import { GuestMessages } from "@/components/guest-messages"
 import { type Message } from "@/app/api/messages/route"
 import { EntourageSponsors, type SponsorsList } from "@/components/entourage-sponsors"
 import { ProposalDashboard } from "@/components/proposal-dashboard"
-import { Cinzel, Playfair_Display } from "next/font/google"
+import localFont from "next/font/local"
 
-const cinzel = Cinzel({ subsets: ["latin"], weight: ["500", "600"] })
-const playfair = Playfair_Display({ subsets: ["latin"], weight: ["500", "600"], style: ["normal", "italic"] })
+const cinzel = localFont({
+  src: "../../Font/google/Cinzel.woff2",
+  weight: "500 600",
+  style: "normal",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+})
+const playfair = localFont({
+  src: [
+    { path: "../../Font/google/PlayfairDisplay.woff2", weight: "500 600", style: "normal" },
+    { path: "../../Font/google/PlayfairDisplay-Italic.woff2", weight: "500 600", style: "italic" },
+  ],
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+})
 
 interface GuestRequest {
   Name: string

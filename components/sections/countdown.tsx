@@ -1,7 +1,6 @@
 "use client"
 
 import Image from "next/image"
-import { Cinzel } from "next/font/google"
 import localFont from "next/font/local"
 import { motion, useReducedMotion, type Variants } from "motion/react"
 import { Section } from "@/components/section"
@@ -12,9 +11,12 @@ import { siteConfig as defaultSiteConfig } from "@/content/site"
 // Verse & invitation: monogram → Ecclesiastes 3:11 → invitation message → couple's names.
 // (File and section id keep the old "countdown" name so existing #countdown links still work.)
 
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["400", "600"],
+const cinzel = localFont({
+  src: "../../Font/google/Cinzel.woff2",
+  weight: "400 600",
+  style: "normal",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 })
 
 const theSeasons = localFont({
