@@ -80,7 +80,7 @@ const WEDDING_DAY = "Saturday"
 const TIMES = {
   entourageCall: "1:00 PM", // entourage arrival
   guestArrival: "1:30 PM", // guests arrival (shown in Event Details + reminders)
-  ceremony: "2:00 PM",
+  ceremony: "3:30 PM",
   reception: "4:30 PM", // program proper
 }
 
